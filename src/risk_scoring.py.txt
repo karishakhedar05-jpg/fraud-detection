@@ -1,0 +1,22 @@
+
+import pandas as pd
+
+
+def assign_risk_levels(model, X):
+
+    # Calculate fraud probabilities
+    probabilities = model.predict_proba(X)[:, 1]
+
+    # Create risk results
+    results = pd.DataFrame({
+        'Fraud_Probability': probabilities
+    })
+
+    # Assign risk categories
+    results['Risk_Level'] = pd.cut(
+        results['Fraud_Probability'],
+        bins=[-0.001, 0.25, 0.50, 0.75, 1.0],
+        labels=['Low', 'Medium', 'High', 'Very High']
+    )
+
+    return results
